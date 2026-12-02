@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>Qlik Date Picker Test</title>
+
+  <!-- Qlik Embed -->
+  <script
+    crossorigin="anonymous"
+    type="application/javascript"
+    src="https://cdn.jsdelivr.net/npm/@qlik/embed-web-components@1/dist/index.min.js"
+    data-auth-type="Oauth2"
+    data-host="https://syx9vd892j466yc.in.qlikcloud.com/"
+    data-client-id="01a235fa727bba970218142aa929f47e"
+    data-redirect-uri=" //web-application.datepicker.com/oauth-callback.html"
+    data-access-token-storage="session"
+    data-auto-redirect="true"
+  ></script>
+
+
+  <style>
+    body {
+      margin: 0;
+      padding: 20px;
+      font-family: Arial, sans-serif;
+      background: #f5f5f5;
+    }
+    .page {
+      width: 100%;
+    }
+    .filter-container {
+      border: 5px solid brown;
+      height: 350px;
+      width: 500px;
+      background-color: rgb(215, 209, 209);
+      margin-bottom: 30px;
+    }
+    .charts-container {
+      display: grid;
+      grid-template-columns:
+        repeat(2, 1fr);
+      gap: 20px;
+      width: 100%;
+    }
+    .chart-container {
+      width: 100%;
+      height: 350px;
+      background: white;
+      border: 1px solid #ccc;
+      overflow: hidden;
+    }
+    qlik-embed {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+    <!-- Date Picker -->
+    <div
+      class="filter-container"
+      id="date-picker-container"
+    >
+      <qlik-embed
+        ui="classic/chart"
+        app-id="YOUR_APP_ID"
+        object-id="YOUR_DATE_PICKER_OBJECT_ID"
+        iframe="false">
+      </qlik-embed>
+    </div>
+    <!-- 50 Qlik charts will be created here -->
+    <div
+      id="charts-container"
+      class="charts-container">
+    </div>
+  </div>
+  <script>
+
+
+    /*
+     * Your Qlik application ID
+     */
+    const APP_ID = "YOUR_APP_ID";
+
+    /*
+     * Put your 50 Qlik object IDs here.
+     */
+    const OBJECT_IDS = [
+      "OBJECT_ID_01",
+      "OBJECT_ID_02",
+      "OBJECT_ID_03",
+      "OBJECT_ID_04",
+      "OBJECT_ID_05",
+      "OBJECT_ID_06",
+      "OBJECT_ID_07",
+      "OBJECT_ID_08",
+      "OBJECT_ID_09",
+      "OBJECT_ID_10",
+      "OBJECT_ID_11",
+      "OBJECT_ID_12",
+      "OBJECT_ID_13",
+      "OBJECT_ID_14",
+      "OBJECT_ID_15",
+      "OBJECT_ID_16",
+      "OBJECT_ID_17",
+      "OBJECT_ID_18",
+      "OBJECT_ID_19",
+      "OBJECT_ID_20",
+      "OBJECT_ID_21",
+      "OBJECT_ID_22",
+      "OBJECT_ID_23",
+      "OBJECT_ID_24",
+      "OBJECT_ID_25",
+      "OBJECT_ID_26",
+      "OBJECT_ID_27",
+      "OBJECT_ID_28",
+      "OBJECT_ID_29",
+      "OBJECT_ID_30",
+      "OBJECT_ID_31",
+      "OBJECT_ID_32",
+      "OBJECT_ID_33",
+      "OBJECT_ID_34",
+      "OBJECT_ID_35",
+      "OBJECT_ID_36",
+      "OBJECT_ID_37",
+      "OBJECT_ID_38",
+      "OBJECT_ID_39",
+      "OBJECT_ID_40",
+      "OBJECT_ID_41",
+      "OBJECT_ID_42",
+      "OBJECT_ID_43",
+      "OBJECT_ID_44",
+      "OBJECT_ID_45",
+      "OBJECT_ID_46",
+      "OBJECT_ID_47",
+      "OBJECT_ID_48",
+      "OBJECT_ID_49",
+      "OBJECT_ID_50"
+    ];
+
+    /*
+     * Container where the charts will be added.
+     */
+    const chartsContainer =
+      document.getElementById(
+        "charts-container"
+      );
+
+
+    /*
+     * Create one qlik-embed
+     * for every Qlik object.
+     */
+    OBJECT_IDS.forEach(
+      (objectId, index) => {
+
+
+        /*Outer container*/
+        const chartContainer =
+          document.createElement("div");
+        chartContainer.className =
+          "chart-container";
+        /*Qlik Embed Web Component */
+        const qlikEmbed =
+          document.createElement(
+            "qlik-embed"
+          );
+        /*
+         * Same configuration as your React component. */
+        qlikEmbed.setAttribute(
+          "ui",
+          "classic/chart"
+        );
+        qlikEmbed.setAttribute(
+          "app-id",
+          APP_ID
+        );
+        qlikEmbed.setAttribute(
+          "object-id",
+          objectId
+        );
+        qlikEmbed.setAttribute(
+          "iframe",
+          "false"
+        );
+
+        /* * Give every embed a unique ID so we can inspect it later.*/
+        qlikEmbed.id =`qlik-chart-${index + 1}`;
+
+        /*
+         * Add Qlik component
+         * inside the container.
+         */
+        chartContainer.appendChild(
+          qlikEmbed
+        );
+        /* Add chart to page.*/
+        chartsContainer.appendChild(chartContainer);
+        console.log( `Created Qlik chart ${index + 1}:`,objectId);
+      }
+    );
+    console.log(`Created ${OBJECT_IDS.length} Qlik charts`);
+  </script>
+</body>
+</html>
