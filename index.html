@@ -84,5 +84,128 @@
       class="charts-container">
     </div>
   </div>
+  <script>
+
+
+    /*
+     * Your Qlik application ID
+     */
+    const APP_ID = "6976b629-4303-4388-ba2f-36689ba8c9a7";
+
+    /*
+     * Put your 50 Qlik object IDs here.
+     */
+    const OBJECT_IDS = [
+  "8ed2cd3b-bda9-484c-93a2-21b6cc6834a0",
+  "8ed2cd3b-bda9-484c-93a2-21b6cc6834a0",
+  "8ed2cd3b-bda9-484c-93a2-21b6cc6834a0",
+  "8ed2cd3b-bda9-484c-93a2-21b6cc6834a0",
+  "8ed2cd3b-bda9-484c-93a2-21b6cc6834a0",
+  "8ed2cd3b-bda9-484c-93a2-21b6cc6834a0",
+  "8ed2cd3b-bda9-484c-93a2-21b6cc6834a0",
+  "8ed2cd3b-bda9-484c-93a2-21b6cc6834a0",
+  "8ed2cd3b-bda9-484c-93a2-21b6cc6834a0",
+  "8ed2cd3b-bda9-484c-93a2-21b6cc6834a0",
+  "8ed2cd3b-bda9-484c-93a2-21b6cc6834a0",
+  "8ed2cd3b-bda9-484c-93a2-21b6cc6834a0",
+  "8ed2cd3b-bda9-484c-93a2-21b6cc6834a0",
+  "8ed2cd3b-bda9-484c-93a2-21b6cc6834a0",
+  "8ed2cd3b-bda9-484c-93a2-21b6cc6834a0",
+  "8ed2cd3b-bda9-484c-93a2-21b6cc6834a0",
+  "8ed2cd3b-bda9-484c-93a2-21b6cc6834a0",
+  "8ed2cd3b-bda9-484c-93a2-21b6cc6834a0",
+  "8ed2cd3b-bda9-484c-93a2-21b6cc6834a0",
+  "8ed2cd3b-bda9-484c-93a2-21b6cc6834a0",
+  "8ed2cd3b-bda9-484c-93a2-21b6cc6834a0",
+  "8ed2cd3b-bda9-484c-93a2-21b6cc6834a0",
+  "8ed2cd3b-bda9-484c-93a2-21b6cc6834a0",
+  "8ed2cd3b-bda9-484c-93a2-21b6cc6834a0",
+  "8ed2cd3b-bda9-484c-93a2-21b6cc6834a0",
+  "8ed2cd3b-bda9-484c-93a2-21b6cc6834a0",
+  "8ed2cd3b-bda9-484c-93a2-21b6cc6834a0",
+  "8ed2cd3b-bda9-484c-93a2-21b6cc6834a0",
+  "8ed2cd3b-bda9-484c-93a2-21b6cc6834a0",
+  "8ed2cd3b-bda9-484c-93a2-21b6cc6834a0",
+  "8ed2cd3b-bda9-484c-93a2-21b6cc6834a0",
+  "8ed2cd3b-bda9-484c-93a2-21b6cc6834a0",
+  "8ed2cd3b-bda9-484c-93a2-21b6cc6834a0",
+  "8ed2cd3b-bda9-484c-93a2-21b6cc6834a0",
+  "8ed2cd3b-bda9-484c-93a2-21b6cc6834a0",
+  "8ed2cd3b-bda9-484c-93a2-21b6cc6834a0",
+  "8ed2cd3b-bda9-484c-93a2-21b6cc6834a0",
+  "8ed2cd3b-bda9-484c-93a2-21b6cc6834a0",
+  "8ed2cd3b-bda9-484c-93a2-21b6cc6834a0",
+  "8ed2cd3b-bda9-484c-93a2-21b6cc6834a0",
+  "8ed2cd3b-bda9-484c-93a2-21b6cc6834a0",
+  "8ed2cd3b-bda9-484c-93a2-21b6cc6834a0",
+  "8ed2cd3b-bda9-484c-93a2-21b6cc6834a0",
+  "8ed2cd3b-bda9-484c-93a2-21b6cc6834a0",
+  "8ed2cd3b-bda9-484c-93a2-21b6cc6834a0",
+  "8ed2cd3b-bda9-484c-93a2-21b6cc6834a0",
+  "8ed2cd3b-bda9-484c-93a2-21b6cc6834a0",
+  "8ed2cd3b-bda9-484c-93a2-21b6cc6834a0",
+  "8ed2cd3b-bda9-484c-93a2-21b6cc6834a0",
+  "8ed2cd3b-bda9-484c-93a2-21b6cc6834a0",
+  "8ed2cd3b-bda9-484c-93a2-21b6cc6834a0"
+];
+    /*
+     * Container where the charts will be added.
+     */
+    const chartsContainer =
+      document.getElementById(
+        "charts-container"
+      );
+
+    /*
+     * Create one qlik-embed
+     * for every Qlik object.
+     */
+    OBJECT_IDS.forEach(
+      (objectId, index) => {
+        /*Outer container*/
+        const chartContainer =
+          document.createElement("div");
+        chartContainer.className =
+          "chart-container";
+        /*Qlik Embed Web Component */
+        const qlikEmbed =
+          document.createElement(
+            "qlik-embed"
+          );
+        /*
+         * Same configuration as your React component. */
+        qlikEmbed.setAttribute(
+          "ui",
+          "classic/chart"
+        );
+        qlikEmbed.setAttribute(
+          "app-id",
+          APP_ID
+        );
+        qlikEmbed.setAttribute(
+          "object-id",
+          objectId
+        );
+        qlikEmbed.setAttribute(
+          "iframe",
+          "false"
+        );
+
+        /* * Give every embed a unique ID so we can inspect it later.*/
+        qlikEmbed.id =`qlik-chart-${index + 1}`;
+        /*
+         * Add Qlik component
+         * inside the container.
+         */
+        chartContainer.appendChild(
+          qlikEmbed
+        );
+        /* Add chart to page.*/
+        chartsContainer.appendChild(chartContainer);
+        console.log( `Created Qlik chart ${index + 1}:`,objectId);
+      }
+    );
+    console.log(`Created ${OBJECT_IDS.length} Qlik charts`);
+  </script>
 </body>
 </html>
